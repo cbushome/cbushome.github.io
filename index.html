@@ -182,6 +182,12 @@
     .card:hover .go { color: var(--green); transform: translate(2px,-2px); }
     mark { background: rgba(127,216,86,.25); color: var(--text); border-radius: 3px; padding: 0 1px; }
 
+    .steps { list-style: none; counter-reset: st; display: grid; gap: 8px; }
+    .steps li { counter-increment: st; position: relative; padding: 12px 14px 12px 50px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: var(--text); }
+    .steps li::before { content: counter(st); position: absolute; left: 12px; top: 10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(127,216,86,.18); color: var(--green-deep, #3f8a1f); font-weight: 700; font-size: 13px; }
+    .steps b { font-weight: 600; }
+    .setup-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--green); border: 1px solid rgba(127,216,86,.4); border-radius: 999px; padding: 6px 14px; transition: background .2s, border-color .2s; }
+    .setup-link:hover { background: rgba(127,216,86,.12); border-color: var(--green); }
     .empty { display: none; text-align: center; padding: 56px 20px; color: var(--muted); }
     .empty strong { display: block; font-size: 20px; color: var(--text); font-weight: 600; margin-bottom: 4px; }
     body.no-results .empty { display: block; }
@@ -328,6 +334,7 @@
       <div class="eyebrow rise"><span id="greet">Agent Back Office</span><span class="when" id="when"></span></div>
       <h1 class="rise d1">Move it forward<span class="dot">.</span></h1>
       <p class="lede rise d2">Every form, tool, and partner you need to list, sell, and close with Realty Forward.</p>
+      <a class="setup-link rise d2" href="#setup">New phone or computer? Get set up <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="start rise d3">
       <a class="cta" href="https://forms.gle/icEEXy6beh3BbvWD9" target="_blank" rel="noopener">
@@ -382,13 +389,14 @@ const SECTIONS = [
     { name: 'Transactions and CRM', items: [
       { title: 'SkySlope Forms', desc: 'Contracts and document signatures.', url: 'https://skyslope.com/forms-login/', tags: 'contract esign' },
       { title: 'SkySlope Compliance', desc: 'Transaction management and compliance.', url: 'https://app.skyslope.com/', feat: true, tags: 'files documents' },
-      { title: 'Lofty CRM', desc: 'Your client relationship manager.', url: 'https://www.lofty.com', feat: true, tags: 'crm leads contacts' },
+      { title: 'Lofty CRM', desc: 'Your client relationship manager.', url: 'https://crm.lofty.com/', feat: true, tags: 'crm leads contacts sign in login' },
     ]},
     { name: 'Google Workspace', items: [
       { title: 'Gmail', desc: 'Your Realty Forward email.', url: 'https://mail.google.com/mail/', tags: 'email' },
       { title: 'Google Drive', desc: 'Your cloud file storage.', url: 'https://drive.google.com/drive/my-drive', tags: 'files' },
     ]},
     { name: 'MLS and Board', items: [
+      { title: 'Flexmls', desc: 'Columbus REALTORS MLS. Check Remember Me when you sign in.', url: 'https://www.flexmls.com/ticket/login', feat: true, tags: 'mls listings search columbus flex sign in login' },
       { title: 'MLS Now', desc: 'Cleveland to WV MLS listings.', url: 'https://mlsnow.com/', tags: 'mls listings search' },
       { title: 'CBAOR Portal', desc: 'Columbus Board of Realtors portal.', url: 'https://portal.columbusrealtors.com/home', tags: 'board realtors columbus' },
       { title: 'Dayton Realtors', desc: 'Dayton Realtors member portal.', url: 'https://www.daytonrealtors.org/', tags: 'board realtors dayton dabr' },
@@ -433,8 +441,26 @@ const SECTIONS = [
   ]},
   { id: 'pm', name: 'Property Mgmt', groups: [
     { name: 'Rentals', items: [
-      { title: 'Buildium', desc: 'Property management for rent collection and maintenance.', url: 'https://www.buildium.com/', tags: 'rent maintenance owners' },
-      { title: 'Tenant Turner / Avail Rentals', desc: 'Tenant screening, showings, and rental management.', url: 'https://tenantturner.com/', tags: 'tenant screening showing lease' },
+      { title: 'Buildium', desc: 'Property management for rent collection and maintenance.', url: 'https://signin.managebuilding.com/manager/public/authentication/login', tags: 'rent maintenance owners sign in login' },
+      { title: 'Tenant Turner / Avail Rentals', desc: 'Tenant screening, showings, and rental management.', url: 'https://app.tenantturner.com/signin', tags: 'tenant screening showing lease sign in login' },
+    ]},
+  ]},
+  { id: 'setup', name: 'Get Set Up', groups: [
+    { name: 'Put this page on your phone', steps: [
+      '<b>iPhone:</b> open realty-forward.com in Safari. Tap the Share button (the square with the arrow), then Add to Home Screen, then Add.',
+      '<b>Android:</b> open realty-forward.com in Chrome. Tap the three dot menu, then Add to Home screen or Install app, then Install.',
+      'Now the Back Office opens from its own icon, like an app.',
+    ]},
+    { name: 'Get the phone apps', note: 'Sign in once. The apps usually keep you signed in after that.', items: [
+      { title: 'Lofty', desc: 'Your CRM on your phone. Calls, texts, and leads.', ios: 'https://apps.apple.com/app/id1066013148', android: 'https://play.google.com/store/search?q=Lofty%20Real%20Estate%20Platform&c=apps', tags: 'app phone mobile crm' },
+      { title: 'SkySlope', desc: 'Forms, signatures, and your transaction checklists.', ios: 'https://apps.apple.com/app/id1608944544', android: 'https://play.google.com/store/search?q=SkySlope&c=apps', tags: 'app phone mobile forms' },
+      { title: 'Flexmls Pro', desc: 'Get the one called Flexmls for Real Estate Pros, not the Homebuyers app.', ios: 'https://apps.apple.com/app/id868902952', android: 'https://play.google.com/store/search?q=Flexmls%20for%20Real%20Estate%20Pros&c=apps', tags: 'app phone mobile mls' },
+    ]},
+    { name: 'Stop retyping passwords', steps: [
+      'Use the same browser every day, like Chrome or Safari, so it stays signed in.',
+      'The first time you sign in to each site, tap <b>Save</b> when your browser offers to save the password. After that it fills it in for you.',
+      'Check <b>Remember me</b> on the SkySlope and Flexmls sign in pages.',
+      'Flexmls may still ask for a code from Columbus REALTORS. That step comes from the board, so it stays.',
     ]},
   ]},
 ];
@@ -450,7 +476,9 @@ const initials = t => {
 };
 const GO = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 
+const IS_ANDROID = /android/i.test(navigator.userAgent);
 function card(it, i) {
+  if (!it.url) it = Object.assign({}, it, { url: IS_ANDROID ? it.android : it.ios });
   const hay = (it.title + ' ' + it.desc + ' ' + (it.tags || '') + ' ' + host(it.url)).toLowerCase();
   return `<a class="card${it.feat ? ' feat' : ''}" style="--i:${i}" href="${esc(it.url)}" target="_blank" rel="noopener" title="${esc(host(it.url))}" data-search="${esc(hay)}">
     <span class="tile" aria-hidden="true">${esc(initials(it.title))}</span>
@@ -460,18 +488,19 @@ function card(it, i) {
 let total = 0;
 $('#panels').innerHTML = SECTIONS.map(s => {
   let i = 0;
-  const n = s.groups.reduce((a, g) => a + g.items.length, 0); total += n;
+  const n = s.groups.reduce((a, g) => a + (g.items || []).length, 0); total += n;
   return `<section class="panel" id="p-${s.id}" role="tabpanel" aria-labelledby="t-${s.id}" data-panel="${s.id}">
     <h2 class="panel-h">${esc(s.name)}<span class="dot">.</span></h2>
     <div class="groups">${s.groups.map(g => `<div class="group" data-group>
       <div class="group-t">${esc(g.name)}</div>
       ${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}
-      <div class="stack">${g.items.map(it => card(it, i++)).join('')}</div>
+      ${g.steps ? `<ol class="steps">${g.steps.map(t => `<li>${t}</li>`).join('')}</ol>` : ''}
+      ${g.items ? `<div class="stack">${g.items.map(it => card(it, i++)).join('')}</div>` : ''}
     </div>`).join('')}</div>
   </section>`;
 }).join('');
 $('#tabs').innerHTML = SECTIONS.map(s => {
-  const n = s.groups.reduce((a, g) => a + g.items.length, 0);
+  const n = s.groups.reduce((a, g) => a + (g.items || []).length, 0);
   return `<button class="tab" id="t-${s.id}" role="tab" aria-controls="p-${s.id}" data-tab="${s.id}">${esc(s.name)}<span class="n">${n}</span></button>`;
 }).join('');
 $('#total').textContent = total + ' links';
@@ -567,7 +596,7 @@ document.addEventListener('keydown', e => {
 })();
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));
 }
 </script>
 </body>
